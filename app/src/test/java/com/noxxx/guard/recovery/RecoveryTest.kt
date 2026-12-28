@@ -61,6 +61,6 @@ class RecoveryTest {
         val list = kotlinx.serialization.json.Json.decodeFromString<List<Passage>>(text)
         assertTrue(list.size >= 50)
         assertTrue(list.count { it.struggle } >= 20)
-        assertTrue(list.all { it.text.isNotBlank() && it.url.startsWith("https://www.churchofjesuschrist.org/study/scriptures/") })
+        assertTrue(list.all { it.text.isNotBlank() && it.url.startsWith("https://www.holy-bhagavad-gita.org/chapter/") })
     }
 }

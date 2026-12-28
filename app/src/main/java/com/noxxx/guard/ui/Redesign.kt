@@ -251,7 +251,7 @@ fun TodayScripture() {
                 fontWeight = FontWeight.Medium, lineHeight = 30.sp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(passage.ref, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, modifier = Modifier.weight(1f))
-                TextButton(onClick = { openLink(ctx, passage.url) }) { Text("Read in Gospel Library", color = colors.secondary) }
+                TextButton(onClick = { openLink(ctx, passage.url) }) { Text("Read in Gita", color = colors.secondary) }
             }
         }
     }

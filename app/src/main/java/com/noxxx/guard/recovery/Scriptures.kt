@@ -9,8 +9,8 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /**
- * A passage from the standard works. [struggle] marks ones chosen for hard moments (block screens,
- * urge help). Built by scripts/build-scriptures.py from public scripture text.
+ * A verse from the Bhagavad Gita. [struggle] marks ones chosen for hard moments (block screens,
+ * urge help). Built by scripts/build-scriptures.py.
  */
 @Serializable
 data class Passage(val ref: String, val text: String, val url: String, val struggle: Boolean = false)

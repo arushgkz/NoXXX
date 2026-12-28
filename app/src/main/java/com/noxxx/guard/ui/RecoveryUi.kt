@@ -96,7 +96,7 @@ import java.text.DateFormat
 import java.time.LocalDate
 import java.util.Date
 
-/** Opens a scripture or web link (Gospel Library opens scripture links when it's installed). */
+/** Opens a scripture or web link in the browser or a compatible app. */
 fun openLink(context: Context, url: String) {
     runCatching {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -113,7 +113,7 @@ fun PassageView(passage: Passage, onOpen: (String) -> Unit) {
         Text("“${passage.text}”", style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("— ${passage.ref}", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-            TextButton(onClick = { onOpen(passage.url) }) { Text("Read in Gospel Library") }
+            TextButton(onClick = { onOpen(passage.url) }) { Text("Read in Gita") }
         }
     }
 }
@@ -253,7 +253,13 @@ private val INSTEAD = listOf(
 @Composable
 fun StruggleDialog(onClose: () -> Unit) {
     val ctx = LocalContext.current
-    var passage by remember { mutableStateOf(Scriptures.forStruggle()) }
+    val list = Scriptures.passages.collectAsStateWithLifecycle().value
+    var passage by remember { mutableStateOf(Scriptures.forStruggle(list = list)) }
+    LaunchedEffect(list) {
+        if (passage == null && list.isNotEmpty()) {
+            passage = Scriptures.forStruggle(list = list)
+        }
+    }
     var logging by remember { mutableStateOf(false) }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
@@ -269,7 +275,7 @@ fun StruggleDialog(onClose: () -> Unit) {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
                         Column(Modifier.padding(20.dp)) {
                             PassageView(p) { openLink(ctx, it) }
-                            TextButton(onClick = { passage = Scriptures.forStruggle(p) }) { Text("Another verse") }
+                            TextButton(onClick = { passage = Scriptures.forStruggle(p, list) }) { Text("Another verse") }
                         }
                     }
                 }

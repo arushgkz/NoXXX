@@ -21,8 +21,8 @@ or their mental health, and wants a blocker that still holds when an urge hits.
 
 NoXXX is built for Latter-day Saints working to quit, organized in three tabs: **Today** (streak, goals, scripture, help), **Progress** (milestones, journal, stats) and **Protection** (all the blocking settings). Recovery tools:
 
-- **Today's scripture:** a new verse each day from the Bible, Book of Mormon, Doctrine and Covenants
-  and Pearl of Great Price, with a button to read it in context in Gospel Library.
+- **Today's scripture:** a new verse each day from the Bhagavad Gita (in English),
+  with a button to read it in context on holy-bhagavad-gita.org.
 - **Scripture when something is blocked:** the block screen shows a verse for hard moments.
 - **Streak milestones:** a timeline from day 1 to five years, so you can see what's ahead.
 - **Daily goals:** morning and evening prayer, scripture study and reaching out to someone to start;
