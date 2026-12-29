@@ -35,6 +35,13 @@ class SecureScreenExemptionsTest {
         assertTrue(SecureScreenExemptions.isExempt("com.example.notes", false, false, userAllowed = setOf("com.example.notes")))
     }
 
+    @Test fun indianUpiAppsAreExempt() {
+        assertTrue(SecureScreenExemptions.isExempt("com.google.android.apps.nbu.paisa.user", isSystemApp = false, isBrowser = false))
+        assertTrue(SecureScreenExemptions.isExempt("com.phonepe.app", isSystemApp = false, isBrowser = false))
+        assertTrue(SecureScreenExemptions.isExempt("net.one97.paytm", isSystemApp = false, isBrowser = false))
+        assertTrue(SecureScreenExemptions.isExempt("in.org.npci.upiapp", isSystemApp = false, isBrowser = false))
+    }
+
     @Test fun ordinaryInstalledAppsAreNotExempt() {
         assertFalse(SecureScreenExemptions.isExempt("com.reddit.frontpage", isSystemApp = false, isBrowser = false))
     }

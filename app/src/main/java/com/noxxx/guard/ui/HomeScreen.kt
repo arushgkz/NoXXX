@@ -250,9 +250,9 @@ private fun HeroCard(refresh: Int, openGuide: () -> Unit) {
             )
             if (!state.committed) {
                 val dnsReady = !p.requirePrivateDns || status.dns.filtering
-                if (!status.accessibility) Text("• Turn on the guard service first", style = MaterialTheme.typography.bodyMedium)
+                if (!status.accessibility) Text("• Guard service is off (optional — turn on for in-app & image blocking)", style = MaterialTheme.typography.bodyMedium)
                 if (!dnsReady) Text("• Set Private DNS to a family filter", style = MaterialTheme.typography.bodyMedium)
-                if (status.accessibility && dnsReady) {
+                if (dnsReady) {
                     Button(onClick = { confirm = true }) { Text("Start protection") }
                 } else {
                     Button(onClick = openGuide) { Text("Finish setup") }

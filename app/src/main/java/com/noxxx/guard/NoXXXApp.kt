@@ -116,13 +116,14 @@ class NoXXXApp : Application() {
     private fun checkServiceHealth() {
         val running = GuardAccessibilityService.isRunning
         val state = store.state.value
-        if (serviceWasRunning && !running && state.committed) {
+        val upiPaused = com.noxxx.guard.monitor.UpiPause.isPaused(this)
+        if (serviceWasRunning && !running && state.committed && !upiPaused) {
             store.recordTamper("Guard service was disabled")
             blockLog.add(BlockKind.GUARD_DISABLED, "Accessibility service turned off",
                 reason = "The guard service stopped running while protection was on")
             TamperNotifier.showGuardDown(this)
         }
-        if (!running) repairGuardIfLocked()
+        if (!running && !upiPaused) repairGuardIfLocked()
         if (running && !serviceWasRunning && state.tamperEvents.isNotEmpty()) {
             TamperNotifier.dismiss(this)
         }

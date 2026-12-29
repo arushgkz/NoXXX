@@ -21,6 +21,21 @@ object SecureScreenExemptions {
         "com.venmo",                          // Venmo
         "com.paypal.android.p2pmobile",       // PayPal
         "com.google.android.apps.walletnfcrel", // Google Wallet
+        // Indian UPI & banking apps
+        "com.google.android.apps.nbu.paisa.user", // Google Pay (GPay)
+        "com.phonepe.app",                    // PhonePe
+        "net.one97.paytm",                    // Paytm
+        "in.org.npci.upiapp",                 // BHIM
+        "com.dreamplug.androidapp",           // CRED
+        "com.mobikwik_new",                   // MobiKwik
+        "com.freecharge.android",             // Freecharge
+        "com.naviapp",                        // Navi
+        "money.super.payments",               // super.money
+        "com.sbi.upi",                        // BHIM SBI Pay
+        "com.sbi.lotusintouch",               // YONO SBI
+        "com.csam.icici.bank.imobile",        // iMobile Pay
+        "com.snapwork.hdfc",                  // HDFC Bank
+        "com.axis.mobile",                    // Axis Mobile
         // Password managers
         "com.x8bit.bitwarden",                // Bitwarden
         "com.1password.1password",            // 1Password

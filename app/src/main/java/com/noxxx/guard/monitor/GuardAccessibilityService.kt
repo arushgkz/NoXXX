@@ -88,6 +88,7 @@ class GuardAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         isRunning = true
+        UpiPause.clearPause(this)
         TamperNotifier.dismiss(this)
         overlay = BlockOverlay(this)
         shield = TamperShield(this)
@@ -109,6 +110,11 @@ class GuardAccessibilityService : AccessibilityService() {
             return
         }
         if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            if (UpiPause.isUpiApp(pkg)) {
+                UpiPause.markPausedAndScheduleReminder(this)
+                disableSelf()
+                return
+            }
             lastWindowClass = event.className?.toString()
             lastWindowClass?.let { classByPackage[pkg] = it } ?: classByPackage.remove(pkg)
             // Always replace, so a stale "NoXXX" title can't outlive the screen it came from.

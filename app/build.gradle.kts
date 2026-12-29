@@ -19,8 +19,8 @@ android {
         applicationId = "com.noxxx.guard"
         minSdk = 28
         targetSdk = 35
-        versionCode = 10
-        versionName = "1.2.4-gita"
+        versionCode = 11
+        versionName = "1.2.5-gita"
 
         ndk {
             // Phones plus 64-bit emulators; drops rarely used 32-bit x86 to keep the APK smaller.

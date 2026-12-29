@@ -366,13 +366,13 @@ private fun FinishPage(status: SetupStatus, onDone: () -> Unit) {
     val store = NoXXXApp.instance.store
     val p = state.policy
     val dnsReady = !p.requirePrivateDns || status.dns.filtering
-    val ready = status.accessibility && dnsReady
+    val ready = dnsReady
     var confirm by remember { mutableStateOf(false) }
 
     PageHeader(Icons.Filled.VerifiedUser, if (ready) "You're all set" else "Almost there",
         if (ready) "Start protection now, or look around first. Nothing locks until you start."
         else "A couple of required steps are still open. You can finish them later under Protection → Overview.") {
-        StatusLine(status.accessibility, "Guard service")
+        StatusLine(status.accessibility, "Guard service (optional — for in-app checks & UPI auto-pause)")
         if (p.requirePrivateDns) StatusLine(status.dns.filtering, "Private DNS family filter")
         StatusLine(status.admin, "Uninstall protection")
         StatusLine(status.battery, "Battery exemption")
